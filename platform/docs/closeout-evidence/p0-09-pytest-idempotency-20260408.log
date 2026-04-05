@@ -1,0 +1,6 @@
+# P0-09 / #10 台架证据：center ingest 幂等（pytest）
+# 命令：INSPIREFACE_REPO=<Kit> pytest tests/test_ingest.py::test_ingest_idempotent_event_id -q
+# 工作区：face-platform-center/
+
+.                                                                        [100%]
+1 passed in 0.28s

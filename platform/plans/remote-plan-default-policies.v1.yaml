@@ -1,0 +1,28 @@
+# remote-plan-default-policies.v1 — P1-15 / It-28（Kit 默认「策略段」样例）
+#
+# 用途：运维可将本文件随 platform/ rsync 到板端，或复制片段与 Center 实况对照。
+# 契约真源：face-platform-center `face_center/main.py` — `GET/PUT /v1/policies`。
+#
+# GET /v1/policies 响应 JSON 形状（与 Center 一致）：
+#   { "policyKey": "default", "body": { ... } }
+# PUT /v1/policies 请求体为 **body 对应的纯 JSON 对象**（与 management-console centerApi.putPolicies 一致），
+# 不要在外层再包一层 "body" / "policyKey"。
+#
+# Rollback（回滚）：变更前执行 `curl -sS "$BASE/v1/policies" > policies.before.json` 保存；
+# 需回滚时对 **保存文件中的 body 对象** 执行 `curl -X PUT -H "Content-Type: application/json" \
+#   -d @body.json "$BASE/v1/policies"`（将 policies.before.json 的 body 字段写成单独 JSON 文件即可）。
+# 详细步骤见：platform/docs/REMOTE-PLAN-POLICY-SEGMENT.md
+
+_kit_segment_meta:
+  version: 1
+  revision: REPLACE_WITH_GIT_REV_OR_TAG
+
+# 与 Center GET /v1/policies 响应同构（便于 diff）
+default_policies_get_shape:
+  policyKey: default
+  body:
+    threshold: 0.42
+
+# 若仅校验 PUT 载荷，等价于仅 default_policies_get_shape.body
+# put_policies_body_only:
+#   threshold: 0.42

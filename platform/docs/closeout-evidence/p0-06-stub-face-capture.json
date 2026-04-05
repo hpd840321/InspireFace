@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "eventType": "face.capture",
+  "sourceId": "p005-b",
+  "timestampMs": 1775292528625,
+  "trackId": 1,
+  "payload": {
+    "snapshotPath": "/tmp/stub-snapshot.jpg",
+    "reason": "capture_pipeline",
+    "quality": 0.9,
+    "bbox": {
+      "x1": 40,
+      "y1": 60,
+      "x2": 200,
+      "y2": 300
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "eventType": "face.verify",
+  "sourceId": "cam-gate-01",
+  "timestampMs": 1712049660000,
+  "eventId": "verify-probe-001",
+  "payload": {
+    "templateFaceId": 9001,
+    "score": 0.91,
+    "verifyThreshold": 0.75,
+    "passed": true,
+    "snapshotPath": "/tmp/verify_001.jpg"
+  }
+}

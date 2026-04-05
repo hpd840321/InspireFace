@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inspireface.local/schemas/platform-event-v0.json",
+  "title": "RK3588FacePlatformEvent",
+  "description": "边侧发往管控/消息总线的人脸相关事件 v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "eventType",
+    "sourceId",
+    "timestampMs",
+    "payload"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "eventType": {
+      "type": "string",
+      "description": "业务事件类型",
+      "enum": [
+        "face.match",
+        "face.capture",
+        "face.verify",
+        "face.no_match",
+        "stream.error",
+        "system.heartbeat"
+      ]
+    },
+    "sourceId": {
+      "type": "string",
+      "description": "通道或设备内唯一源标识，如 cam-001 / stream/rtsp-main",
+      "minLength": 1
+    },
+    "timestampMs": {
+      "type": "integer",
+      "description": "Unix 毫秒时间戳（边侧时钟）",
+      "minimum": 0
+    },
+    "trackId": {
+      "type": "integer",
+      "description": "跟踪 ID，可选"
+    },
+    "eventId": {
+      "type": "string",
+      "description": "幂等/去重键（v1.1）；可选"
+    },
+    "payload": {
+      "type": "object",
+      "description": "各 eventType 专用载荷",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "eventType": { "const": "face.match" } }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "faceId",
+              "score",
+              "searchThreshold"
+            ],
+            "properties": {
+              "faceId": {
+                "type": "integer"
+              },
+              "score": {
+                "type": "number"
+              },
+              "searchThreshold": {
+                "type": "number"
+              },
+              "snapshotPath": {
+                "type": "string"
+              },
+              "bbox": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x1", "y1", "x2", "y2"],
+                "properties": {
+                  "x1": { "type": "number" },
+                  "y1": { "type": "number" },
+                  "x2": { "type": "number" },
+                  "y2": { "type": "number" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "eventType": { "const": "face.capture" } }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["snapshotPath"],
+            "properties": {
+              "snapshotPath": { "type": "string" },
+              "reason": { "type": "string" },
+              "bbox": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x1", "y1", "x2", "y2"],
+                "properties": {
+                  "x1": { "type": "number" },
+                  "y1": { "type": "number" },
+                  "x2": { "type": "number" },
+                  "y2": { "type": "number" }
+                }
+              },
+              "quality": { "type": "number" },
+              "attributes": {
+                "type": "object",
+                "description": "人脸属性（检测/识别侧模型输出，可全空）",
+                "additionalProperties": false,
+                "properties": {
+                  "age": { "type": "integer", "minimum": 0, "maximum": 120 },
+                  "gender": { "type": "string" },
+                  "ageGroup": { "type": "string" },
+                  "mask": { "type": "boolean" },
+                  "glasses": { "type": "boolean" },
+                  "hat": { "type": "boolean" },
+                  "expression": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "eventType": { "const": "face.verify" } }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "description": "1:1 核验结果：与模板 templateFaceId 比对",
+            "additionalProperties": false,
+            "required": ["templateFaceId", "score", "verifyThreshold", "passed"],
+            "properties": {
+              "templateFaceId": {
+                "type": "integer",
+                "description": "底库/注册侧人脸或人员模板 ID"
+              },
+              "score": { "type": "number" },
+              "verifyThreshold": { "type": "number" },
+              "passed": { "type": "boolean" },
+              "snapshotPath": { "type": "string" },
+              "bbox": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x1", "y1", "x2", "y2"],
+                "properties": {
+                  "x1": { "type": "number" },
+                  "y1": { "type": "number" },
+                  "x2": { "type": "number" },
+                  "y2": { "type": "number" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

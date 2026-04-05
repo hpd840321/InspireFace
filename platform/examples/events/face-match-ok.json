@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "eventType": "face.match",
+  "sourceId": "rtsp-channel-01",
+  "timestampMs": 1712049600000,
+  "trackId": 42,
+  "payload": {
+    "faceId": 1001,
+    "score": 0.91,
+    "searchThreshold": 0.32,
+    "snapshotPath": "/var/lib/face/captures/2026/04/02/cam01_1712049600_042.jpg",
+    "bbox": {
+      "x1": 120.0,
+      "y1": 80.0,
+      "x2": 280.0,
+      "y2": 340.0
+    }
+  }
+}

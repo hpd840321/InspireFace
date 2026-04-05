@@ -1,0 +1,3 @@
+# Platform 脚本可选依赖；核心校验仅使用 Python 3 标准库。
+# 若需完整 JSON Schema 校验，可安装：
+# jsonschema>=4.0
