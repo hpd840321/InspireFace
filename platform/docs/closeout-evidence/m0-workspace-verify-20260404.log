@@ -1,0 +1,21 @@
+# M0 工程基座 — 工作区布局复验（支撑 P0-01）
+# 日期：2026-04-04（工作区本地执行）
+# 真源：docs/WORKSPACE-GIT.md；命令：workspace 根目录下 bash scripts/verify-workspace-layout.sh
+
+$ bash scripts/verify-workspace-layout.sh
+OK: InspireFace exists
+OK: face-engine-platform exists
+OK: face-platform-center exists
+exit=0
+
+# 三仓当前 HEAD（仅作快照；发版仍以 RELEASE-CHECKLIST 演练表与 tag 为准）
+# InspireFace
+653b2549d0364a8a48fbbd4996d4acc6a5b8dcb0
+# face-engine-platform
+dba9a760f9d703b253f602c4adfe12382f53c73b
+# face-platform-center
+8dd54a9501fddba6c4a7ca9e7565aed741892ab9
+
+# P0-02 / P0-03：文档与 workflow 真源（不替代 GitHub Issue #3/#4 评论链）
+# - CONTRIBUTING.md、.github/pull_request_template.md（Kit 根）
+# - face-platform-center/.github/workflows/ci.yml — Require INSPIREFACE_CO_REPO（见 CENTER-CI-INSPIREFACE-REQUIRED.md）
