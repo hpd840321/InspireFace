@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "eventType": "face.capture",
+  "sourceId": "stream-0",
+  "timestampMs": 1712049660000,
+  "trackId": 3,
+  "payload": {
+    "snapshotPath": "/tmp/snap_attrs.jpg",
+    "quality": 0.82,
+    "bbox": { "x1": 120, "y1": 80, "x2": 280, "y2": 300 },
+    "attributes": {
+      "age": 34,
+      "gender": "male",
+      "mask": false,
+      "glasses": true
+    }
+  }
+}

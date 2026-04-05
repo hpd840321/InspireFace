@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "eventType": "face.capture",
+  "sourceId": "smoke-center-idempotency",
+  "timestampMs": 1712049660000,
+  "eventId": "kit-p0-09-idempotency-probe",
+  "trackId": 1,
+  "payload": {
+    "snapshotPath": "/tmp/p0-09-probe.jpg"
+  }
+}

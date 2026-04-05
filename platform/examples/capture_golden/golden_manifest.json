@@ -1,0 +1,22 @@
+{
+  "description": "B.3 — 抓拍策略 Mock 黄金集清单（示例结构）",
+  "videoClipId": "synthetic_or_record_once",
+  "rules": {
+    "minFacePixels": 48,
+    "minQuality": 0.5,
+    "minIntervalMs": 800
+  },
+  "expectedCaptures": [
+    {
+      "approxFrame": 120,
+      "trackId": 1,
+      "note": "首次稳定出框"
+    },
+    {
+      "approxFrame": 280,
+      "trackId": 1,
+      "note": "间隔后再次满足质量"
+    }
+  ],
+  "acceptance": "实现侧运行策略引擎对同一 clip，抓拍次数与 expectedCaptures 长度一致，时间容差 ±N 帧在实现文档中声明"
+}
