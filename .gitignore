@@ -28,3 +28,12 @@ cpp/inspireface/version.txt
 .rknpu2_cache/
 test_res/data/video_frames/
 *.mp4
+
+# Local device / secrets (platform kit)
+platform/.env
+platform/*.local.env
+platform/artifacts/
+
+# Python
+**/__pycache__/
+*.py[cod]
