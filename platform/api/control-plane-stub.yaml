@@ -1,0 +1,122 @@
+openapi: 3.0.3
+info:
+  title: RK3588 Face Platform Control Plane Stub
+  version: 0.1.0
+  description: C.2–C.4 管控面 HTTP 契约存根；生产实现可替换为 FastAPI/Go。
+
+servers:
+  - url: http://127.0.0.1:18080
+    description: 本地 mock（platform/scripts/mock_control_plane.py）
+
+paths:
+  /v1/features:
+    post:
+      summary: C.2 — 边侧上报特征向量
+      operationId: ingestFeature
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeatureIngest'
+      responses:
+        '200':
+          description: 已收录
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ok'
+        '400':
+          description: 参数错误
+  /v1/search/topk:
+    post:
+      summary: C.3 — TopK 检索
+      operationId: searchTopK
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+      responses:
+        '200':
+          description: TopK 结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+  /v1/rules/{deviceId}:
+    get:
+      summary: C.4 — 边侧拉取规则
+      operationId: getRules
+      parameters:
+        - name: deviceId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 当前规则快照
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceRules'
+
+components:
+  schemas:
+    Ok:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+    FeatureIngest:
+      type: object
+      required: [deviceId, faceId, embedding]
+      properties:
+        deviceId:
+          type: string
+        faceId:
+          type: integer
+        embedding:
+          type: array
+          items:
+            type: number
+    SearchRequest:
+      type: object
+      required: [embedding, topK]
+      properties:
+        embedding:
+          type: array
+          items:
+            type: number
+        topK:
+          type: integer
+          minimum: 1
+          maximum: 50
+    SearchHit:
+      type: object
+      properties:
+        faceId:
+          type: integer
+        score:
+          type: number
+    SearchResponse:
+      type: object
+      properties:
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchHit'
+    DeviceRules:
+      type: object
+      properties:
+        deviceId:
+          type: string
+        searchThreshold:
+          type: number
+        captureMinIntervalMs:
+          type: integer
+        version:
+          type: integer
